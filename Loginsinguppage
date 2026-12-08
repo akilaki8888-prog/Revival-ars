@@ -1,0 +1,473 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cozy Corner • Welcome Home</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #fff2e1;
+      background: #201c30;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: 28px 16px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 80% 15%, #e6aa7540, transparent 40%),
+        radial-gradient(ellipse at 15% 85%, #a26b8545, transparent 50%),
+        linear-gradient(145deg, #201c30, #4e3849 65%, #936450);
+    }
+
+    .scenery {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      opacity: .6;
+      background-image:
+        radial-gradient(2px 2px at 30px 40px, #ffe5ba 90%, transparent),
+        radial-gradient(1px 1px at 120px 150px, #fff 90%, transparent),
+        radial-gradient(2px 2px at 200px 90px, #ffe5ba 90%, transparent);
+      background-size: 260px 230px;
+    }
+
+    .moon {
+      position: absolute;
+      top: 9%;
+      right: 12%;
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      background: #ffdfad;
+      box-shadow: 0 0 75px 25px #ffcf8730;
+    }
+
+    .hill {
+      position: absolute;
+      width: 130vw;
+      height: 40vh;
+      bottom: -24vh;
+      left: -15vw;
+      border-radius: 50%;
+      background: #241e30;
+      transform: rotate(-8deg);
+    }
+
+    .hill.second {
+      bottom: -29vh;
+      left: -5vw;
+      background: #191722;
+      transform: rotate(10deg);
+    }
+
+    main {
+      position: relative;
+      width: min(100%, 430px);
+      padding: 36px;
+      border: 1px solid #ffdebb26;
+      border-radius: 28px;
+      background: #272131ed;
+      box-shadow: 0 24px 90px #130e2355;
+      backdrop-filter: blur(18px);
+    }
+
+    .icon {
+      display: grid;
+      place-items: center;
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 20px;
+      border-radius: 20px;
+      background: #efc19418;
+      font-size: 30px;
+    }
+
+    header { text-align: center; }
+    h1 { margin: 0; font-size: 29px; letter-spacing: -.8px; }
+    .subtitle { margin: 10px 0 25px; color: #c7b5bd; line-height: 1.6; }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      padding: 5px;
+      margin-bottom: 25px;
+      border-radius: 14px;
+      background: #19162080;
+    }
+
+    button, input { font: inherit; }
+
+    .tab {
+      flex: 1;
+      border: 0;
+      padding: 11px;
+      border-radius: 10px;
+      background: transparent;
+      color: #c7b5bd;
+      cursor: pointer;
+    }
+
+    .tab[aria-pressed="true"] {
+      background: #554150;
+      color: #fff2e1;
+    }
+
+    label {
+      display: block;
+      margin: 17px 0 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ffffff19;
+      border-radius: 12px;
+      background: #18152080;
+      color: #fff2e1;
+    }
+
+    input::placeholder { color: #978795; }
+
+    input:focus {
+      outline: 2px solid #efc194;
+      outline-offset: 2px;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid #efc194;
+      outline-offset: 3px;
+    }
+
+    .primary {
+      width: 100%;
+      margin-top: 23px;
+      padding: 14px;
+      border: 0;
+      border-radius: 12px;
+      background: #efc194;
+      color: #352533;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .primary:hover:not(:disabled) {
+      background: #ffdab2;
+      transform: translateY(-1px);
+    }
+
+    button:disabled { opacity: .55; cursor: wait; }
+
+    .hint, footer {
+      color: #baabb8;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    footer { margin-top: 25px; text-align: center; }
+
+    #message {
+      margin: 18px 0 0;
+      padding: 12px;
+      border-radius: 10px;
+      background: #efc19412;
+      color: #f6d1ab;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    #message.error { background: #ff858512; color: #ffb5b5; }
+
+    .profile {
+      padding: 20px;
+      border: 1px solid #ffffff15;
+      border-radius: 15px;
+      background: #ffffff05;
+      text-align: center;
+    }
+
+    #account-email { overflow-wrap: anywhere; }
+    .badge { color: #badcb9; font-size: 13px; }
+
+    @media (max-width: 400px) {
+      main { padding: 27px 23px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scenery" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="moon"></div>
+    <div class="hill"></div>
+    <div class="hill second"></div>
+  </div>
+
+  <main>
+    <header>
+      <div class="icon" aria-hidden="true">☕</div>
+      <h1 id="heading">Welcome home</h1>
+      <p class="subtitle" id="subtitle">
+        Your little corner of calm awaits.
+      </p>
+    </header>
+
+    <section id="auth-panel">
+      <nav class="tabs" aria-label="Account options">
+        <button class="tab" id="login-tab" type="button"
+                aria-pressed="true" disabled>Log in</button>
+        <button class="tab" id="signup-tab" type="button"
+                aria-pressed="false" disabled>Sign up</button>
+      </nav>
+
+      <form id="auth-form">
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="you@example.com"
+               autocomplete="email" maxlength="254" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password"
+               placeholder="Your password"
+               autocomplete="current-password" required>
+
+        <p class="hint" id="password-hint" hidden>
+          Use at least 12 characters. A unique passphrase works well.
+        </p>
+
+        <button class="primary" id="submit" type="submit" disabled>
+          Log in
+        </button>
+      </form>
+    </section>
+
+    <section id="account-panel" hidden>
+      <div class="profile">
+        <span class="badge">● Signed in securely</span>
+        <p id="account-email"></p>
+        <p class="hint">Your account is saved. Make yourself at home.</p>
+      </div>
+      <button class="primary" id="logout" type="button">Log out</button>
+    </section>
+
+    <p id="message" role="status" aria-live="polite">Connecting…</p>
+
+    <footer>
+      Cozy Corner · A softer place to land<br>
+      Only stay signed in on a device you trust.
+    </footer>
+  </main>
+
+  <script type="module">
+    // Paste your Supabase public project settings here.
+    const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+    const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+    const $ = (id) => document.getElementById(id);
+
+    let client;
+    let mode = "login";
+    let busy = false;
+
+    function showMessage(text = "", error = false) {
+      $("message").textContent = text;
+      $("message").hidden = !text;
+      $("message").classList.toggle("error", error);
+    }
+
+    function setBusy(value) {
+      busy = value;
+      for (const id of ["submit", "login-tab", "signup-tab", "logout"]) {
+        $(id).disabled = value;
+      }
+      $("submit").textContent = value
+        ? "One moment…"
+        : mode === "login" ? "Log in" : "Create account";
+    }
+
+    function switchMode(nextMode) {
+      if (busy) return;
+      mode = nextMode;
+
+      const signingUp = mode === "signup";
+      $("login-tab").setAttribute("aria-pressed", String(!signingUp));
+      $("signup-tab").setAttribute("aria-pressed", String(signingUp));
+      $("heading").textContent = signingUp
+        ? "Find your cozy corner"
+        : "Welcome home";
+      $("subtitle").textContent = signingUp
+        ? "Create an account and settle in."
+        : "Your little corner of calm awaits.";
+      $("password").autocomplete = signingUp
+        ? "new-password"
+        : "current-password";
+      $("password").minLength = signingUp ? 12 : 1;
+      $("password").value = "";
+      $("password-hint").hidden = !signingUp;
+      setBusy(false);
+      showMessage();
+    }
+
+    function renderSession(session) {
+      const user = session?.user;
+      $("auth-panel").hidden = Boolean(user);
+      $("account-panel").hidden = !user;
+      $("account-email").textContent = user?.email || "";
+
+      if (user) {
+        $("heading").textContent = "You're home";
+        $("subtitle").textContent = "Grab a blanket. Stay a while.";
+        $("password").value = "";
+        showMessage();
+      } else {
+        $("heading").textContent = mode === "signup"
+          ? "Find your cozy corner"
+          : "Welcome home";
+        $("subtitle").textContent = mode === "signup"
+          ? "Create an account and settle in."
+          : "Your little corner of calm awaits.";
+      }
+    }
+
+    $("login-tab").addEventListener("click", () => switchMode("login"));
+    $("signup-tab").addEventListener("click", () => switchMode("signup"));
+
+    $("auth-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (busy || !client) return;
+
+      const email = $("email").value.trim();
+      // Never trim or manually save passwords.
+      const password = $("password").value;
+
+      setBusy(true);
+      showMessage();
+
+      try {
+        if (mode === "signup") {
+          const { data, error } = await client.auth.signUp({
+            email,
+            password
+          });
+
+          if (error) throw error;
+
+          $("password").value = "";
+
+          if (data.session) {
+            renderSession(data.session);
+          } else {
+            showMessage(
+              "Check your email for a confirmation link, then return " +
+              "here to log in. If you already have an account, use Log in."
+            );
+          }
+        } else {
+          const { data, error } = await client.auth.signInWithPassword({
+            email,
+            password
+          });
+
+          if (error) throw error;
+          renderSession(data.session);
+        }
+      } catch (error) {
+        showMessage(error.message || "Something went wrong. Try again.", true);
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    $("logout").addEventListener("click", async () => {
+      if (busy || !client) return;
+      setBusy(true);
+
+      try {
+        const { error } = await client.auth.signOut({ scope: "local" });
+        if (error) throw error;
+
+        mode = "login";
+        renderSession(null);
+        switchModeAfterLogout();
+        showMessage("You're logged out. See you soon!");
+      } catch (error) {
+        showMessage(error.message || "Couldn't log out. Try again.", true);
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    function switchModeAfterLogout() {
+      setBusy(false);
+      switchMode("login");
+    }
+
+    async function initialize() {
+      if (
+        SUPABASE_URL === "YOUR_SUPABASE_PROJECT_URL" ||
+        SUPABASE_KEY === "YOUR_SUPABASE_PUBLISHABLE_KEY"
+      ) {
+        showMessage(
+          "Setup needed: add your Supabase Project URL and publishable " +
+          "key in this file to enable saved accounts.",
+          true
+        );
+        return;
+      }
+
+      try {
+        const { createClient } = await import(
+          "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"
+        );
+
+        client = createClient(SUPABASE_URL, SUPABASE_KEY, {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true
+          }
+        });
+
+        const { data, error } = await client.auth.getSession();
+        if (error) throw error;
+
+        showMessage();
+        renderSession(data.session);
+
+        client.auth.onAuthStateChange((_event, session) => {
+          renderSession(session);
+        });
+
+        setBusy(false);
+      } catch (error) {
+        showMessage(
+          "Could not connect. Check your Supabase settings and internet connection.",
+          true
+        );
+        console.error("Authentication initialization failed:", error);
+      }
+    }
+
+    initialize();
+  </script>
+</body>
+</html>
